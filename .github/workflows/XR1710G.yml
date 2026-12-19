@@ -91,6 +91,8 @@ jobs:
     - name: 更新安装feeds
       run: |
         cd $OPENWRT_PATH
+        rm -rf patches
+        sed -i '/src-git.*\(argon\|pushbot\|AC\|honk\|easytier\)/d' feeds.conf.default feeds.conf
         ./scripts/feeds update -a
         ./scripts/feeds install -a
 
