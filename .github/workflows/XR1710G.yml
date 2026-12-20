@@ -92,7 +92,7 @@ jobs:
       run: |
         cd $OPENWRT_PATH
         rm -rf patches
-        sed -i '/src-git.*\(argon\|pushbot\|AC\|honk\|easytier\)/d' feeds.conf.default feeds.conf
+        sed -i '/src-git.*\(argon\|pon\|onu\|easytier\|honk\|pushbot\|ac_agent\)/d' feeds.conf.default feeds.conf
         ./scripts/feeds update -a
         ./scripts/feeds install -a
 
