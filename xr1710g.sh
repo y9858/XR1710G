@@ -22,14 +22,14 @@ sed -i 's/CPU 性能优化调节/CPU 性能调节/g' feeds/luci/applications/luc
 date "+%Y-%m-%d %H:%M:%S %z" >> package/base-files/files/etc/build_date
 
 # 添加非官方软件包
+rm -rf package/lucky
 git clone --depth 1 https://github.com/y9858/luci-app-lucky package/luci-app-lucky
 git clone --depth 1 https://github.com/sbwml/luci-app-openlist2 package/luci-app-openlist2
 git clone --depth 1 https://github.com/nikkinikki-org/OpenWrt-nikki package/OpenWrt-nikki
-git clone --depth 1 https://github.com/y9858/luci-app-clientstatus package/luci-app-clientstatus
+#git clone --depth 1 https://github.com/y9858/luci-app-clientstatus package/luci-app-clientstatus
 rm -rf feeds/packages/net/speedtest-cli
 git clone --depth 1 https://github.com/y9858/luci-app-netspeedtest package/luci-app-netspeedtest
 
-# 修改首页显示
 rm -rf feeds/packages/lang/golang
 git clone --depth 1 https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
 
