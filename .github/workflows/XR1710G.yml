@@ -8,9 +8,10 @@ on:
 permissions: write-all
 
 env:
-  REPO_URL: https://github.com/YYH2913/openwrt.git
-  REPO_BRANCH: xr1710g-6.18-integration
+  REPO_URL: https://github.com/naoki66/ImmortalWrt-for-Gemtek-brightspeed.git
+  REPO_BRANCH: master
   CONFIG_FILE: xr1710g.config
+  PRE_SCRIPT: pre.sh
   DIY_SCRIPT: xr1710g.sh
   CACHE_TOOLCHAIN: false
   UPLOAD_BIN_DIR: true
@@ -90,7 +91,9 @@ jobs:
     
     - name: 更新安装feeds
       run: |
+        chmod +x $PRE_SCRIPT
         cd $OPENWRT_PATH
+        $GITHUB_WORKSPACE/$PRE_SCRIPT
         ./scripts/feeds update -a
         ./scripts/feeds install -a
 
