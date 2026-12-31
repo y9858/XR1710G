@@ -8,8 +8,8 @@ on:
 permissions: write-all
 
 env:
-  REPO_URL: https://github.com/naoki66/ImmortalWrt-for-Gemtek-brightspeed.git
-  REPO_BRANCH: master
+  REPO_URL: https://github.com/YYH2913/openwrt.git
+  REPO_BRANCH: xr1710g-6.18-integration
   CONFIG_FILE: xr1710g.config
   PRE_SCRIPT: pre.sh
   DIY_SCRIPT: xr1710g.sh
